@@ -11,10 +11,13 @@ public class Aresta {
     private String nome;
     private Vertice verticeOrigem;
     private Vertice verticeDestino;
+    private Integer peso;
 
     public Aresta(Vertice v1, Vertice v2) {
+        //this.nome = nome;
         this.verticeOrigem = v1;
         this.verticeDestino = v2;
+        //this.peso = peso;
     }
 
     @Override

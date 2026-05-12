@@ -5,7 +5,10 @@ build/
 !**/src/test/**/build/
 .kotlin
 
+.vscode/
+
 ### IntelliJ IDEA ###
+.idea/
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml

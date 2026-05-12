@@ -4,12 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+
 public class Grafo {
     private final List<Aresta> arestas;
     private final List<Vertice> vertices;
     private boolean eDirigido;
     private int ordem;
     private int tamanho;
+    //private final boolean ePonderado;
 
     public Grafo() {
         this(false);
@@ -22,7 +24,7 @@ public class Grafo {
     }
 
 
-    public void adicionaVertices(String... nomes) {
+    public void adicionarVertices(String... nomes) {
         for (String nome : nomes) {
             vertices.add(new Vertice(nome));
             ordem++;
@@ -30,12 +32,12 @@ public class Grafo {
     }
 
 
-    public void addAresta(String nomeVertice1, String nomeVertice2) {
+    public void adicionarAresta(String nomeVertice1, String nomeVertice2) {
         arestas.add(criaAresta("", nomeVertice1, nomeVertice2));
     }
 
 
-    public void addAresta(String nomeAresta, String nomeVertice1, String nomeVertice2) {
+    public void adicionarAresta(String nomeAresta, String nomeVertice1, String nomeVertice2) {
         arestas.add(criaAresta(nomeAresta, nomeVertice1, nomeVertice2));
     }
 
@@ -227,25 +229,66 @@ public class Grafo {
     }
 
 
+//    public boolean checarExistenciaCaminhoSimples(String origem, String destino) {
+//        Vertice verticeDeOrigem = encontraVertice(origem)
+//            .orElseThrow(() -> new IllegalArgumentException("Vértice não encontrado"));
+//
+//        Vertice verticeDeDestino = encontraVertice(destino)
+//            .orElseThrow(() -> new IllegalArgumentException("Vértice não encontrado"));
+//
+//        List<Vertice> verticesVisitados = new ArrayList<>();
+//
+//        if (verticeDeOrigem.equals(verticeDeDestino)) {
+//            return true;
+//        }
+//
+//        for (Vertice vizinho : origem.getAdjacencias()) {
+//            if (!visitados.contains(vizinho)) {
+//                if ()
+//            }
+//        }
+//    }
+
+
+    public int calcularComprimentoCaminho(String origem, String destino) {
+        Vertice verticeDeOrigem = encontraVertice(origem)
+                .orElseThrow(() -> new IllegalArgumentException("Vértice não encontrado"));
+
+        Vertice verticeDeDestino = encontraVertice(destino)
+                .orElseThrow(() -> new IllegalArgumentException("Vértice não encontrado"));
+
+
+    }
+
+
     @Override
     public String toString() {
         return """
-                direcionado = %s,
-                ordem = %d,
-                tamanho = %d,
-                vertices = %s,
-                arestas = %s,
-                graus = %s,
-                adjacencias = %s,
-                adjacentes = %s
-                }""".formatted(
-                eDirigido ? "sim" : "não",
-                ordem,
-                tamanho,
-                vertices,
-                arestas,
-                exibeGrausDosVertices(),
-                exibeAdjacencias(),
-                exibeAdjacentes());
+            \n
+            Direcionado ou não: %s,
+            \n
+            Ordem = %d,
+            \n
+            Tamanho = %d,
+            \n
+            Vértices = %s,
+            \n
+            Arestas = %s,
+            \n
+            Graus = %s,
+            \n
+            Adjacências = %s,
+            \n
+            Adjacentes = %s
+            \n
+            """.formatted(
+            eDirigido ? "sim" : "não",
+            ordem,
+            tamanho,
+            vertices,
+            arestas,
+            exibeGrausDosVertices(),
+            exibeAdjacencias(),
+            exibeAdjacentes());
     }
 }
